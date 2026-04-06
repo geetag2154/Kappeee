@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Chain — Karnataka Supply Chain</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fs:'Segoe UI',system-ui,sans-serif;--fm:'Courier New',monospace;
+  --rmd:8px;--rlg:12px;
+  --bg0:#0f0e0c;--bg1:#1a1917;--bg2:#232220;--bg3:#2e2c29;--bg4:#3a3835;
+  --t1:#e8e6de;--t2:#9c9a92;--t3:#6e6d68;
+  --b1:rgba(255,255,255,0.08);--b2:rgba(255,255,255,0.14);--b3:rgba(255,255,255,0.24);
+  --ab:#EF9F27;--abbg:#2a1f0a;--abbd:#6b4a12;--abt:#FAC775;
+  --tb:#1D9E75;--tbbg:#0a2018;--tbbd:#0F6E56;--tbt:#5DCAA5;
+  --rb:#E24B4A;--rbbg:#2a0f0f;--rbbd:#7a2020;--rbt:#F09595;
+  --pb:#7F77DD;--pbbg:#161426;--pbbd:#534AB7;--pbt:#AFA9EC;
+  --cb:#D85A30;--cbbg:#200f09;--cbbd:#712B13;--cbt:#F0997B;
+}
+body{font-family:var(--fs);font-size:14px;color:var(--t1);background:var(--bg0);min-height:100vh;padding:1.5rem}
+.app{max-width:960px;margin:0 auto}
+
+/* TOP */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px;position:relative}
+.tl{display:flex;align-items:center;gap:12px}
+.apptitle{font-size:18px;font-weight:500}
+.appsub{font-size:12px;color:var(--t2);margin-top:1px}
+.livepill{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--tbbg);color:var(--tbt);border:.5px solid var(--tbbd)}
+.sw{position:relative;flex:1;max-width:260px}
+.sw input{width:100%;font-size:12px;padding:6px 10px 6px 30px;border:.5px solid var(--b2);border-radius:var(--rmd);background:var(--bg2);color:var(--t1);font-family:var(--fs)}
+.sw input::placeholder{color:var(--t3)}
+.sw input:focus{outline:none;border-color:var(--b3)}
+.si{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--t3);pointer-events:none}
+#sr{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:300;background:var(--bg2);border:.5px solid var(--b2);border-radius:var(--rlg);padding:6px;max-height:280px;overflow-y:auto}
+.sri{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:var(--rmd);cursor:pointer}
+.sri:hover{background:var(--bg3)}
+.srt{font-size:10px;padding:2px 6px;border-radius:7px;border:.5px solid;flex-shrink:0;margin-top:1px}
+.srm{font-size:13px;font-weight:500;color:var(--t1)}
+.srs{font-size:11px;color:var(--t3);margin-top:1px}
+.rs{display:flex;gap:4px;padding:3px;background:var(--bg2);border-radius:var(--rlg);border:.5px solid var(--b1)}
+.rb{font-size:12px;padding:5px 11px;border-radius:8px;cursor:pointer;background:transparent;border:none;color:var(--t2);font-family:var(--fs);transition:background .15s,color .15s}
+.rb.active{background:var(--bg4);color:var(--t1);font-weight:500;border:.5px solid var(--b2)}
+
+/* NAV */
+.nav{display:flex;gap:2px;border-bottom:.5px solid var(--b1);margin-bottom:1.25rem;flex-wrap:wrap}
+.nb{font-size:13px;padding:7px 14px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--t2);font-family:var(--fs);position:relative}
+.nb.active{color:var(--t1);font-weight:500;border-bottom-color:var(--ab)}
+.nn{position:absolute;top:6px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--rb);display:none}
+.nn.on{display:block}
+
+/* LAYOUT */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem}
+.met{background:var(--bg2);border-radius:var(--rmd);padding:12px 14px;border:.5px solid var(--b1)}
+.ml{font-size:12px;color:var(--t2);margin-bottom:4px}
+.mv{font-size:22px;font-weight:500}
+.ms{font-size:11px;color:var(--t3);margin-top:2px}
+.twoc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--bg1);border:.5px solid var(--b1);border-radius:var(--rlg);padding:14px 16px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ct{font-size:13px;font-weight:500}
+.fc{background:var(--bg1);border:.5px solid var(--b1);border-radius:var(--rlg);padding:14px 16px;margin-bottom:12px}
+.tc{display:none}.tc.on{display:block}
+
+/* CHAIN */
+.ctrack{display:flex;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+.cn{flex:1;min-width:80px;display:flex;flex-direction:column;align-items:center;padding:10px 6px;cursor:pointer;border-radius:var(--rmd);transition:background .15s}
+.cn:hover{background:var(--bg2)}
+.cn.ar{background:var(--bg2);border:.5px solid var(--b2)}
+.ci{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:6px;border:.5px solid;font-weight:500;font-size:13px}
+.cnm{font-size:12px;font-weight:500;text-align:center}
+.cnc{font-size:11px;color:var(--t3);margin-top:1px}
+.cns{font-size:10px;padding:2px 6px;border-radius:8px;margin-top:4px;border:.5px solid}
+.csep{display:flex;align-items:center;padding:0 4px;color:var(--t3);font-size:14px;flex-shrink:0;padding-top:18px}
+
+/* ROWS */
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid var(--b1);cursor:pointer}
+.row:last-child{border-bottom:none}
+.row:hover{opacity:.85}
+.lb{font-size:11px;font-family:var(--fm);color:var(--t2);min-width:78px}
+.bw{flex:1;height:5px;background:var(--bg3);border-radius:3px}
+.bbar{height:100%;border-radius:3px}
+.ls{font-size:11px;color:var(--t2);min-width:72px;text-align:right}
+.lf{font-size:10px;padding:2px 6px;border-radius:7px;border:.5px solid}
+
+/* ISSUES */
+.iitem{display:flex;gap:10px;padding:10px 12px;border-radius:var(--rmd);border:.5px solid;margin-bottom:8px}
+.idot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ibod{flex:1}
+.itit{font-size:13px;font-weight:500;color:#fff}
+.imet{font-size:11px;color:var(--t2);margin-top:2px}
+.idesc{font-size:12px;color:var(--t2);margin-top:5px;line-height:1.4}
+.sbadge{font-size:10px;padding:2px 6px;border-radius:7px;border:.5px solid;margin-left:6px}
+.iact{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.abt{font-size:11px;padding:4px 10px;border-radius:var(--rmd);border:.5px solid var(--b2);background:var(--bg3);color:#fff;cursor:pointer;font-family:var(--fs)}
+.abt:hover{background:var(--bg4)}
+.flagrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.flagrow button{font-size:12px;padding:6px 14px;border:.5px solid var(--b2);border-radius:var(--rmd);background:var(--bg3);color:#fff;cursor:pointer;font-family:var(--fs)}
+.flagrow button:hover{background:var(--bg4)}
+
+/* MESSAGES */
+.mitem{display:flex;gap:10px;padding:8px 0;border-bottom:.5px solid var(--b1)}
+.mitem:last-child{border-bottom:none}
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.mr{flex:1;min-width:0}
+.mtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mn{font-size:12px;font-weight:500}
+.mt{font-size:11px;color:var(--t3)}
+.mtxt{font-size:13px;color:var(--t2);line-height:1.4;margin-top:2px}
+.mpill{font-size:10px;padding:1px 6px;border-radius:7px;margin-top:4px;display:inline-block;border:.5px solid}
+.carea{margin-top:10px;display:flex;gap:8px}
+.carea input{flex:1;font-size:13px;padding:7px 12px;border:.5px solid var(--b2);border-radius:var(--rmd);background:var(--bg2);color:var(--t1);font-family:var(--fs)}
+.carea input::placeholder{color:var(--t3)}
+.carea button{font-size:12px;padding:7px 14px;border:.5px solid var(--b2);border-radius:var(--rmd);background:var(--bg3);color:var(--t1);cursor:pointer;font-family:var(--fs)}
+.carea button:hover{background:var(--bg4)}
+
+/* LEDGER */
+.txrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid var(--b1);cursor:pointer}
+.txrow:last-child{border-bottom:none}
+.txrow:hover{opacity:.85}
+.txb{font-size:11px;color:var(--t3);min-width:44px;font-family:var(--fm)}
+.txh{font-size:11px;font-family:var(--fm);color:var(--t2);flex:1}
+.txbdg{font-size:10px;padding:2px 7px;border-radius:7px;border:.5px solid}
+.txt{font-size:11px;color:var(--t3)}
+
+/* FORMS */
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ff{display:flex;flex-direction:column;gap:5px}
+.ff2{grid-column:1/-1}
+.fl{font-size:12px;color:var(--t2);font-weight:500}
+.req{color:var(--abt)}
+.ff input,.ff select,.ff textarea{font-size:13px;padding:7px 10px;border:.5px solid var(--b2);border-radius:var(--rmd);background:var(--bg2);color:var(--t1);font-family:var(--fs);width:100%}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--t3)}
+.ff input:focus,.ff select:focus,.ff textarea:focus{outline:none;border-color:var(--b3)}
+.ff select option{background:var(--bg2);color:var(--t1)}
+.ff textarea{resize:vertical}
+.sbr{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.bpri{font-size:13px;padding:8px 22px;border:.5px solid var(--abbd);border-radius:var(--rmd);background:var(--abbg);color:var(--abt);cursor:pointer;font-family:var(--fs);font-weight:500}
+.bpri:hover{opacity:.88}
+.bsec{font-size:13px;padding:8px 16px;border:.5px solid var(--b2);border-radius:var(--rmd);background:transparent;color:var(--t2);cursor:pointer;font-family:var(--fs)}
+.bsec:hover{background:var(--bg3)}
+.bdng{font-size:13px;padding:8px 16px;border:.5px solid var(--rbbd);border-radius:var(--rmd);background:var(--rbbg);color:var(--rbt);cursor:pointer;font-family:var(--fs)}
+.bsuc{font-size:13px;padding:8px 16px;border:.5px solid var(--tbbd);border-radius:var(--rmd);background:var(--tbbg);color:var(--tbt);cursor:pointer;font-family:var(--fs)}
+
+/* MODALS */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+.mbox{background:var(--bg1);border:.5px solid var(--b2);border-radius:var(--rlg);padding:24px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto}
+.mtitle{font-size:16px;font-weight:500;color:var(--t1);margin-bottom:16px}
+.msect{margin-bottom:14px}
+.mstit{font-size:11px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;border-bottom:.5px solid var(--b1);padding-bottom:4px}
+.drow{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:.5px solid var(--b1)}
+.drow:last-child{border-bottom:none}
+.dk{font-size:12px;color:var(--t2)}
+.dv{font-size:13px;font-weight:500;color:var(--t1);text-align:right;max-width:60%;word-break:break-word}
+.mbr{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:flex-end}
+
+/* STAGE TRACKER */
+.strack{display:flex;align-items:center;margin:8px 0 16px}
+.sstep{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.scirc{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--b2);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--t3);z-index:1}
+.scirc.dn{background:var(--tbbg);border-color:var(--tbbd);color:var(--tbt)}
+.scirc.ac{background:var(--abbg);border-color:var(--abbd);color:var(--abt)}
+.slab{font-size:10px;color:var(--t3);margin-top:4px;text-align:center}
+.slab.dn{color:var(--tbt)}
+.slab.ac{color:var(--abt)}
+.sline{height:1.5px;flex:1;background:var(--b1);margin-top:-14px;z-index:0}
+.sline.dn{background:var(--tbbd)}
+
+/* NEW ORDER / CONGRATS */
+.nocard{background:var(--abbg);border:.5px solid var(--abbd);border-radius:var(--rlg);padding:14px 16px;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.nocard:hover{opacity:.88}
+.ndot{width:10px;height:10px;border-radius:50%;background:var(--ab);flex-shrink:0;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.notit{font-size:13px;font-weight:500;color:var(--abt)}
+.nosub{font-size:11px;color:var(--t3);margin-top:2px}
+.congrats{background:var(--tbbg);border:.5px solid var(--tbbd);border-radius:var(--rlg);padding:16px 20px;text-align:center;margin-bottom:12px;display:none}
+.congrats.on{display:block}
+
+/* ACCEPTED BANNER */
+.accbanner{background:var(--tbbg);border:.5px solid var(--tbbd);border-radius:var(--rlg);padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+
+/* INPUT SECTION DIVIDER IN MODAL */
+.modal-input-divider{border-top:.5px solid var(--b1);margin-top:16px;padding-top:16px}
+.modal-input-title{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:12px}
+
+@media(max-width:600px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .twoc{grid-template-columns:1fr}
+  .rb{padding:5px 8px}
+  body{padding:1rem}
+  .fg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="congrats" id="congrats">
+  <div style="font-size:16px;font-weight:500;color:var(--tbt)">🎉 Batch complete — congratulations to all stakeholders!</div>
+  <div style="font-size:13px;color:var(--t2);margin-top:4px" id="congsub"></div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tl">
+    <div>
+      <div class="apptitle">Coffee Chain</div>
+      <div class="appsub">Karnataka coffee supply chain · Block #48,312</div>
+    </div>
+    <span class="livepill">● Live</span>
+  </div>
+  <div class="sw">
+    <svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+    <input type="text" placeholder="Search orders, issues, messages..." oninput="doSearch(this.value)" onfocus="doSearch(this.value)" onblur="setTimeout(closeSearch,180)">
+    <div id="sr"></div>
+  </div>
+  <div class="rs">
+    <button class="rb active" onclick="setRole('farmer',this)">Farmer</button>
+    <button class="rb" onclick="setRole('processor',this)">Processor</button>
+    <button class="rb" onclick="setRole('roaster',this)">Roaster</button>
+    <button class="rb" onclick="setRole('retailer',this)">Retailer</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nb active" onclick="setTab('overview',this)">Overview</button>
+  <button class="nb" onclick="setTab('orders',this)">Orders<span class="nn" id="nn-orders"></span></button>
+  <button class="nb" onclick="setTab('issues',this)">Issues<span class="nn" id="nn-issues"></span></button>
+  <button class="nb" onclick="setTab('messages',this)">Messages</button>
+  <button class="nb" onclick="setTab('ledger',this)">Ledger</button>
+  <button class="nb" id="batchtabbtn" onclick="setTab('batch',this)" style="color:var(--abt)">Create batch</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="tc on">
+  <div class="metrics" id="metricsarea"></div>
+  <div class="twoc">
+    <div class="card">
+      <div class="ch"><span class="ct">Supply chain — live status</span></div>
+      <div id="chaintrack"></div>
+    </div>
+    <div class="card"><div class="ch"><span class="ct">Your active orders</span></div><div id="mylots"></div></div>
+  </div>
+  <div class="twoc">
+    <div class="card"><div class="ch"><span class="ct">Recent alerts</span></div><div id="recentalerts"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Latest transactions</span></div><div id="recenttx"></div></div>
+  </div>
+</div>
+
+<!-- ORDERS -->
+<div id="tab-orders" class="tc">
+  <div id="newordernotif"></div>
+  <div class="fc"><div class="ch"><span class="ct">All orders</span></div><div id="allorders"></div></div>
+</div>
+
+<!-- ISSUES -->
+<div id="tab-issues" class="tc">
+  <div id="issueslist"></div>
+  <div id="resolvedlist"></div>
+  <div class="flagrow"><button onclick="setTab('batch',null)">+ Flag new issue</button></div>
+</div>
+
+<!-- MESSAGES -->
+<div id="tab-messages" class="tc">
+  <div class="fc">
+    <div class="ch"><span class="ct">Chain broadcast feed</span></div>
+    <div id="msgslist"></div>
+    <div class="carea">
+      <input id="composeinput" placeholder="Broadcast a message to all chain participants...">
+      <button onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEDGER -->
+<div id="tab-ledger" class="tc">
+  <div class="fc"><div class="ch"><span class="ct">Immutable transaction ledger</span></div><div id="ledgerlist"></div></div>
+  <div class="fc"><div class="ch"><span class="ct">Smart contract events</span></div><div id="contractevents"></div></div>
+</div>
+
+<!-- BATCH TAB -->
+<div id="tab-batch" class="tc">
+  <!-- FARMER -->
+  <div id="bfarm">
+    <div class="fc">
+      <div class="ch"><span class="ct">Create batch</span><span style="font-size:11px;color:var(--t3)">Step 1 of 4</span></div>
+      <form onsubmit="farmerSubmit(event)">
+        <div class="fg">
+          <div class="ff"><label class="fl">Farm name <span class="req">*</span></label><input id="ff-farm" placeholder="e.g. Madikeri Estate" required></div>
+          <div class="ff"><label class="fl">District <span class="req">*</span></label>
+            <select id="ff-dist" required><option value="">Select district</option><option>Kodagu (Coorg)</option><option>Chikmagalur</option><option>Hassan</option><option>Shivamogga</option><option>Dakshina Kannada</option></select></div>
+          <div class="ff"><label class="fl">Quantity (kg) <span class="req">*</span></label><input id="ff-qty" type="number" min="1" placeholder="e.g. 400" required></div>
+          <div class="ff"><label class="fl">Coffee type <span class="req">*</span></label>
+            <select id="ff-type" required><option value="">Select type</option><option>Arabica</option><option>Robusta</option><option>Liberica</option></select></div>
+          <div class="ff"><label class="fl">Variety <span class="req">*</span></label>
+            <select id="ff-var" required><option value="">Select variety</option><option>S.795 Arabica</option><option>Cauvery Arabica</option><option>Chandragiri Arabica</option><option>Selection 9 Robusta</option><option>S.274 Robusta</option><option>CxR Robusta</option></select></div>
+          <div class="ff"><label class="fl">Batch name <span class="req">*</span></label><input id="ff-name" placeholder="e.g. Monsoon Harvest 2025" required></div>
+          <div class="ff ff2"><label class="fl">Photo upload <span style="color:var(--t3);font-weight:400">(optional)</span></label><input type="file" accept="image/*" style="padding:5px 10px"></div>
+          <div class="ff ff2"><label class="fl">Additional notes <span style="color:var(--t3);font-weight:400">(optional)</span></label><textarea id="ff-notes" rows="3" placeholder="Any additional information..."></textarea></div>
+        </div>
+        <div class="sbr"><button type="submit" class="bpri">Create batch &amp; send to processor</button></div>
+      </form>
+    </div>
+  </div>
+  <!-- PROCESSOR -->
+  <div id="bproc" style="display:none">
+    <div class="fc">
+      <div class="ch"><span class="ct">Input coffee processing information</span><span style="font-size:11px;color:var(--t3)" id="procref">Step 2 of 4</span></div>
+      <div id="procmsg" style="font-size:13px;color:var(--t2);padding:12px 0">No batches awaiting processing.</div>
+      <div id="procformwrap" style="display:none"></div>
+    </div>
+  </div>
+  <!-- ROASTER -->
+  <div id="broast" style="display:none">
+    <div class="fc">
+      <div class="ch"><span class="ct">Input roasting information</span><span style="font-size:11px;color:var(--t3)" id="roastref">Step 3 of 4</span></div>
+      <div id="roastmsg" style="font-size:13px;color:var(--t2);padding:12px 0">No batches awaiting roasting.</div>
+      <div id="roastformwrap" style="display:none"></div>
+    </div>
+  </div>
+  <!-- RETAILER -->
+  <div id="bretail" style="display:none">
+    <div class="fc">
+      <div class="ch"><span class="ct">Add final review</span><span style="font-size:11px;color:var(--t3)" id="retailref">Step 4 of 4</span></div>
+      <div id="retailmsg" style="font-size:13px;color:var(--t2);padding:12px 0">No batches awaiting final review.</div>
+      <div id="retailformwrap" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.app -->
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Batch created -->
+<div id="mod-created" class="mover" style="display:none">
+  <div class="mbox">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--tbbg);border:1.5px solid var(--tbbd);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+        <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M1 8L7 14L19 2" stroke="#5DCAA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div style="font-size:16px;font-weight:500">Batch created!</div>
+      <div style="font-size:13px;color:var(--t2);margin-top:6px" id="createdSub"></div>
+    </div>
+    <div class="msect"><div class="mstit">Batch details</div><div id="createdDetails"></div></div>
+    <div style="padding:10px 12px;background:var(--abbg);border:.5px solid var(--abbd);border-radius:var(--rmd);font-size:12px;color:var(--abt)" id="createdNext"></div>
+    <div class="mbr"><button class="bpri" onclick="closeModal('mod-created')">Done</button></div>
+  </div>
+</div>
+
+<!-- Incoming batch (accept/flag) -->
+<div id="mod-incoming" class="mover" style="display:none">
+  <div class="mbox">
+    <div class="mtitle" id="incTitle">New batch for inspection</div>
+    <div id="incTrack"></div>
+    <div id="incSections"></div>
+    <div id="flagarea" style="display:none;margin-top:12px">
+      <div class="ff">
+        <label class="fl" style="color:#fff">Reason for flagging <span class="req">*</span></label>
+        <textarea id="flagreason" rows="3" placeholder="Describe the issue..." style="font-size:13px;padding:7px 10px;border:.5px solid var(--rbbd);border-radius:var(--rmd);background:var(--rbbg);color:var(--t1);font-family:var(--fs);width:100%"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="bsec" onclick="document.getElementById('flagarea').style.display='none'">Cancel</button>
+        <button class="bdng" onclick="doFlag()">Submit flag</button>
+      </div>
+    </div>
+    <div class="mbr" id="incBtns">
+      <button class="bdng" onclick="document.getElementById('flagarea').style.display='block'">Flag an issue</button>
+      <button class="bsuc" onclick="doAccept()">Accept batch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order detail -->
+<div id="mod-order" class="mover" style="display:none">
+  <div class="mbox">
+    <div class="mtitle" id="ordTitle">Batch details</div>
+    <div id="ordTrack"></div>
+    <div id="ordSections"></div>
+    <div id="ordInputSection" style="display:none">
+      <div class="modal-input-divider">
+        <div class="modal-input-title" id="ordInputTitle"></div>
+        <div id="ordInputForm"></div>
+      </div>
+    </div>
+    <div class="mbr">
+      <button class="bsec" onclick="closeModal('mod-order')">Close</button>
+      <button class="bpri" onclick="goLedger()">View on ledger</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ledger detail -->
+<div id="mod-ledger" class="mover" style="display:none">
+  <div class="mbox">
+    <div class="mtitle" id="ldgTitle">Ledger record</div>
+    <div id="ldgSections"></div>
+    <div class="mbr"><button class="bpri" onclick="closeModal('mod-ledger')">Close</button></div>
+  </div>
+</div>
+
+<!-- Retailer: Place new order -->
+<div id="mod-place-order" class="mover" style="display:none">
+  <div class="mbox">
+    <div class="mtitle">Place new order to farmer</div>
+    <form onsubmit="submitRetailerOrder(event)">
+      <div class="fg">
+        <div class="ff"><label class="fl">Café / business name <span class="req">*</span></label><input id="po-cafe" placeholder="e.g. Sleepy Owl Coffee" required></div>
+        <div class="ff"><label class="fl">Quantity required (kg) <span class="req">*</span></label><input id="po-qty" type="number" min="1" placeholder="e.g. 500" required></div>
+        <div class="ff"><label class="fl">Coffee type <span class="req">*</span></label>
+          <select id="po-type" required><option value="">Select type</option><option>Arabica</option><option>Robusta</option><option>Liberica</option></select></div>
+        <div class="ff"><label class="fl">Variety preferred <span class="req">*</span></label>
+          <select id="po-var" required><option value="">Select variety</option><option>S.795 Arabica</option><option>Cauvery Arabica</option><option>Chandragiri Arabica</option><option>Selection 9 Robusta</option><option>S.274 Robusta</option><option>CxR Robusta</option></select></div>
+        <div class="ff"><label class="fl">Required by date <span class="req">*</span></label><input id="po-deadline" type="date" required></div>
+        <div class="ff ff2"><label class="fl">Notes for farmer <span style="color:var(--t3);font-weight:400">(optional)</span></label><textarea id="po-notes" rows="2" placeholder="Roast profile, delivery location, special requirements..."></textarea></div>
+      </div>
+      <div class="mbr">
+        <button type="button" class="bsec" onclick="closeModal('mod-place-order')">Cancel</button>
+        <button type="submit" class="bpri">Send order to farmer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Farmer: View incoming order from retailer -->
+<div id="mod-farmer-order" class="mover" style="display:none">
+  <div class="mbox">
+    <div class="mtitle" id="foTitle">Incoming order from retailer</div>
+    <div id="foSections"></div>
+    <div style="margin-top:12px;padding:10px 12px;background:var(--abbg);border:.5px solid var(--abbd);border-radius:var(--rmd);font-size:12px;color:var(--abt)">
+      Once you accept this order, go to <strong>Create batch</strong> to fulfil it. The batch details will be pre-filled from this order.
+    </div>
+    <div id="foFlagArea" style="display:none;margin-top:12px">
+      <div class="ff">
+        <label class="fl" style="color:#fff">Reason for declining <span class="req">*</span></label>
+        <textarea id="foFlagReason" rows="3" placeholder="Why can't you fulfil this order?" style="font-size:13px;padding:7px 10px;border:.5px solid var(--rbbd);border-radius:var(--rmd);background:var(--rbbg);color:var(--t1);font-family:var(--fs);width:100%"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="bsec" onclick="document.getElementById('foFlagArea').style.display='none'">Cancel</button>
+        <button class="bdng" onclick="declineFarmerOrder()">Decline order</button>
+      </div>
+    </div>
+    <div class="mbr" id="foBtns">
+      <button class="bdng" onclick="document.getElementById('foFlagArea').style.display='block'">Decline</button>
+      <button class="bsuc" onclick="acceptFarmerOrder()">Accept &amp; create batch</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ STATE ═══
+let role = 'farmer'
+let batch = null      // active in-flight batch
+let viewBatchId = null
+
+// ═══ STATIC DATA ═══
+const METRICS = {
+  farmer:    [{l:'Lots harvested',v:'9',s:'this season'},{l:'Pending pickup',v:'3',s:'lots ready'},{l:'Avg Q grade',v:'85.4',s:'last 5 lots'},{l:'Issues raised',v:'1',s:'1 open'}],
+  processor: [{l:'Lots at facility',v:'4',s:'active'},{l:'Pending handoff',v:'2',s:'ready'},{l:'Issues flagged',v:'2',s:'2 open'},{l:'Avg delay',v:'0.8d',s:'vs target'}],
+  roaster:   [{l:'Lots in roasting',v:'5',s:'this week'},{l:'Awaiting delivery',v:'3',s:'from processors'},{l:'Avg cupping',v:'86.2',s:'last 10 lots'},{l:'Issues',v:'1',s:'grading dispute'}],
+  retailer:  [{l:'Lots received',v:'14',s:'this month'},{l:'Awaiting stock',v:'3',s:'in transit'},{l:'Customer scans',v:'1,240',s:'QR traces'},{l:'Open issues',v:'0',s:'all clear'}]
+}
+const NODES = [
+  {k:'farmer',  lb:'Growers',  cnt:'12 nodes',ic:'G',bg:'#FAEEDA',bd:'#FAC775',cl:'#854F0B',st:'3 lots ready'},
+  {k:'processor',lb:'Processors',cnt:'4 nodes', ic:'P',bg:'#E1F5EE',bd:'#9FE1CB',cl:'#0F6E56',st:'4 processing'},
+  {k:'roaster', lb:'Roasters', cnt:'6 nodes', ic:'R',bg:'#FAECE7',bd:'#F5C4B3',cl:'#712B13',st:'5 roasting'},
+  {k:'retailer',lb:'Cafés',    cnt:'9 nodes', ic:'C',bg:'#EAF3DE',bd:'#C0DD97',cl:'#3B6D11',st:'14 received'}
+]
+const LOTS = {
+  farmer:    [{id:'CRG-1041',st:'Processing',p:65,f:'issue'},{id:'CRG-1038',st:'Roasting',p:80,f:'ok'},{id:'CRG-1034',st:'Retail',p:100,f:'ok'}],
+  processor: [{id:'CRG-1041',st:'Processing',p:65,f:'issue'},{id:'CMG-0882',st:'Processing',p:45,f:'issue'},{id:'HSN-0314',st:'Dispatch',p:88,f:'ok'}],
+  roaster:   [{id:'CMG-0879',st:'Retail',p:95,f:'ok'},{id:'HSN-0311',st:'Roasting',p:55,f:'ok'},{id:'CRG-1039',st:'Roasting',p:35,f:'issue'}],
+  retailer:  [{id:'CMG-0879',st:'Retail',p:100,f:'ok'},{id:'HSN-0308',st:'Retail',p:100,f:'ok'},{id:'CRG-1036',st:'Transit',p:78,f:'ok'}]
+}
+let ISSUES = [
+  {sev:'high',bg:'#2a0f0f',bd:'#7a2020',dot:'#E24B4A',sb:'#2a0f0f',sc:'#F09595',sbd:'#7a2020',
+   t:'Curing defect detected — Lot #CRG-1041',m:'Raised by Mangaluru Coffee Traders · 18 min ago · Affects: Roaster, Café',
+   d:'Parchment removal incomplete on 12% of beans in Lot #CRG-1041. Smart contract payment hold triggered.',resolved:false},
+  {sev:'high',bg:'#200f09',bd:'#712B13',dot:'#D85A30',sb:'#200f09',sc:'#F0997B',sbd:'#712B13',
+   t:'Monsoon transit delay — Lot #CMG-0882',m:'Raised by Chikmagalur Growers Coop · 55 min ago · Affects: All downstream',
+   d:'NH-73 landslip near Sakleshpur blocking road transport. Est. 3-day delay.',resolved:false},
+  {sev:'medium',bg:'#2a1f0a',bd:'#6b4a12',dot:'#EF9F27',sb:'#2a1f0a',sc:'#FAC775',sbd:'#6b4a12',
+   t:'GI tag certificate mismatch — Lot #CRG-1039',m:'Raised by Blue Tokai Roasters · 2 hr ago · Affects: Export documentation',
+   d:'Coorg Arabica GI certificate hash on-chain does not match document submitted to APEDA.',resolved:false}
+]
+let MSGS = [
+  {i:'ME',bg:'#FAEEDA',cl:'#854F0B',n:'Madikeri Estate',r:'Farmer · Kodagu',t:'8 min ago',tx:'Lot #CRG-1041 pulped and sun-dried. Ready for pickup from Pollibetta.',p:'Handoff notice',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'},
+  {i:'MC',bg:'#FCEBEB',cl:'#A32D2D',n:'Mangaluru Coffee Traders',r:'Processor',t:'18 min ago',tx:'Curing defect flagged on Lot #CRG-1041. Smart contract hold active.',p:'Issue alert',pb:'var(--rbbg)',pc:'var(--rbt)',pbd:'var(--rbbd)'},
+  {i:'BT',bg:'#FAECE7',cl:'#712B13',n:'Blue Tokai Roasters',r:'Roaster · Bengaluru',t:'2 hr ago',tx:'Lot #CMG-0879 roast complete. Cupping score 86.5. Dispatching tomorrow.',p:'Quality update',pb:'var(--abbg)',pc:'var(--abt)',pbd:'var(--abbd)'},
+  {i:'SC',bg:'#EAF3DE',cl:'#3B6D11',n:'Sleepy Owl Coffee',r:'Retailer · Bengaluru',t:'3 hr ago',tx:'Lot #HSN-0308 received. All provenance checks passed.',p:'Receipt confirmed',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'}
+]
+let TXS = [
+  {bl:'48312',h:'0x4f2a…c91e',ty:'Handoff',   tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)',ti:'2m',bid:null},
+  {bl:'48311',h:'0x8d71…bb03',ty:'QC cert',   tb:'var(--abbg)',tc:'var(--abt)',tbd:'var(--abbd)',ti:'9m',bid:null},
+  {bl:'48310',h:'0x12bc…77f1',ty:'Issue flag',tb:'var(--rbbg)',tc:'var(--rbt)',tbd:'var(--rbbd)',ti:'18m',bid:null},
+  {bl:'48309',h:'0xa39c…5e2d',ty:'Resolved',  tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)',ti:'1h',bid:null},
+  {bl:'48308',h:'0xf01d…2388',ty:'QC cert',   tb:'var(--abbg)',tc:'var(--abt)',tbd:'var(--abbd)',ti:'1h',bid:null},
+  {bl:'48307',h:'0x37ae…0c14',ty:'Handoff',   tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)',ti:'2h',bid:null}
+]
+let CEVENTS = [
+  {ev:'PaymentHold',lot:'CRG-1041',tr:'Curing defect flagged',ti:'18 min ago',tb:'var(--rbbg)',tc:'var(--rbt)',tbd:'var(--rbbd)'},
+  {ev:'HandoffConfirmed',lot:'CMG-0879',tr:'Both parties signed',ti:'1 hr ago',tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)'},
+  {ev:'GICertStored',lot:'CRG-1041',tr:'Hash validated',ti:'1 hr ago',tb:'var(--abbg)',tc:'var(--abt)',tbd:'var(--abbd)'},
+  {ev:'PaymentReleased',lot:'HSN-0308',tr:'Receipt confirmed',ti:'3 hr ago',tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)'}
+]
+let ORDERS = [
+  {id:'CRG-1041',or:'Kodagu (Coorg)',va:'S.795 Arabica',      wt:'380 kg',st:'Processing',p:45, f:'issue'},
+  {id:'CRG-1038',or:'Kodagu (Coorg)',va:'Cauvery Arabica',    wt:'420 kg',st:'Roasting',  p:80, f:'ok'},
+  {id:'CMG-0882',or:'Chikmagalur',   va:'Selection 9 Robusta',wt:'510 kg',st:'Processing',p:30, f:'issue'},
+  {id:'CMG-0879',or:'Chikmagalur',   va:'S.274 Robusta',      wt:'300 kg',st:'Retail',    p:100,f:'ok'},
+  {id:'HSN-0314',or:'Hassan',        va:'S.795 Arabica',      wt:'360 kg',st:'Roasting',  p:70, f:'ok'},
+  {id:'HSN-0311',or:'Hassan',        va:'Chandragiri Arabica',wt:'275 kg',st:'Roasting',  p:55, f:'ok'},
+  {id:'CRG-1036',or:'Kodagu (Coorg)',va:'Cauvery Arabica',    wt:'440 kg',st:'In transit',p:78, f:'ok'}
+]
+let RETAILER_ORDERS=[
+  {id:'RO-001',cafe:'Sleepy Owl Coffee',qty:500,variety:'S.795 Arabica',type:'Arabica',deadline:'2025-08-15',notes:'Medium roast profile, Bengaluru delivery.',status:'pending',time:'2 hr ago'},
+  {id:'RO-002',cafe:'Third Wave Coffee',qty:300,variety:'Cauvery Arabica',type:'Arabica',deadline:'2025-08-20',notes:'Filter-grade preferred.',status:'pending',time:'5 hr ago'}
+]
+let farmerIncomingOrder=null
+
+// ═══ HELPERS ═══
+const STAGES = ['Farm','Processing','Roasting','Retail']
+function bc(f,p){return f==='issue'?'var(--rb)':p===100?'var(--tb)':'var(--ab)'}
+function gid(){return ['CRG','CMG','HSN','SKP'][Math.floor(Math.random()*4)]+'-'+Math.floor(1000+Math.random()*9000)}
+function ghash(){return '0x'+Array.from({length:8},()=>Math.floor(Math.random()*16).toString(16)).join('')+'…'+Array.from({length:4},()=>Math.floor(Math.random()*16).toString(16)).join('')}
+function addTx(ty,bid,tb,tc,tbd){
+  TXS.unshift({bl:String(Number(TXS[0].bl)+1),h:ghash(),ty,tb,tc,tbd,ti:'just now',bid})
+}
+function closeModal(id){document.getElementById(id).style.display='none'}
+function msect(title,rows){
+  return `<div class="msect"><div class="mstit">${title}</div>`+rows.map(r=>`<div class="drow"><span class="dk">${r[0]}</span><span class="dv">${r[1]}</span></div>`).join('')+'</div>'
+}
+function o2rows(obj){return Object.entries(obj).map(([k,v])=>[k,v])}
+function trackHTML(stageLabel){
+  const idx=STAGES.indexOf(stageLabel)
+  return '<div class="strack">'+STAGES.map((s,i)=>{
+    const cls=i<idx?'dn':i===idx?'ac':''
+    const line=i<STAGES.length-1?`<div class="sline ${i<idx?'dn':''}"></div>`:''
+    return `<div class="sstep"><div class="scirc ${cls}">${i<idx?'✓':i+1}</div><div class="slab ${cls}">${s}</div></div>${line}`
+  }).join('')+'</div>'
+}
+function stageOf(s){return {Processing:'Processing',Roasting:'Roasting',Retail:'Retail',Complete:'Retail'}[s]||'Farm'}
+function updateNotifs(){
+  const needsAction=(batch&&batch.currentStage===role&&!batch.accepted[role])||(role==='farmer'&&farmerIncomingOrder&&farmerIncomingOrder.status==='pending')
+  document.getElementById('nn-orders').classList.toggle('on',!!needsAction)
+  document.getElementById('nn-issues').classList.toggle('on',ISSUES.some(i=>!i.resolved))
+}
+function updateOrder(id,st,p){const o=ORDERS.find(x=>x.id===id);if(o){o.st=st;o.p=p;o.f='ok'}}
+
+// ═══ RENDER ═══
+function renderMetrics(){
+  document.getElementById('metricsarea').innerHTML=METRICS[role].map(m=>`<div class="met"><div class="ml">${m.l}</div><div class="mv">${m.v}</div><div class="ms">${m.s}</div></div>`).join('')
+}
+function renderChain(){
+  const stageOrder=['farmer','processor','roaster','retailer']
+  const batchStageIdx=batch?stageOrder.indexOf(batch.currentStage):-1
+  document.getElementById('chaintrack').innerHTML=`
+    <div style="display:flex;align-items:flex-start;width:100%;overflow-x:auto;padding-bottom:4px">
+      ${NODES.map((n,i)=>{
+        const isActive=n.k===role
+        const isDone=batch&&batchStageIdx>i
+        const isCurrent=batch&&batchStageIdx===i
+        const sep=i<NODES.length-1?`<div style="color:var(--t3);font-size:13px;flex-shrink:0;padding:0 2px;margin-top:22px">›</div>`:''
+        return `
+          <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:72px;cursor:pointer;padding:6px 2px;border-radius:var(--rmd);transition:background .15s;${isActive?'background:var(--bg2);border:.5px solid var(--b2)':''}" onclick="setRole('${n.k}',null)" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='${isActive?'var(--bg2)':'transparent'}'">
+            <div style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;margin-bottom:6px;
+              background:${isDone?'var(--tbbg)':isCurrent?'var(--abbg)':n.bg};
+              border:${isDone?'1.5px solid var(--tbbd)':isCurrent?'1.5px solid var(--abbd)':'1.5px solid '+n.bd};
+              color:${isDone?'var(--tbt)':isCurrent?'var(--abt)':n.cl}">
+              ${isDone?'✓':n.ic}
+            </div>
+            <div style="font-size:11px;font-weight:500;text-align:center;color:${isActive?n.cl:isDone?'var(--tbt)':isCurrent?'var(--abt)':'var(--t1)'}">${n.lb}</div>
+            <div style="font-size:10px;color:var(--t3);margin-top:1px;text-align:center">${n.cnt}</div>
+            <div style="font-size:10px;padding:2px 6px;border-radius:7px;margin-top:5px;border:.5px solid;text-align:center;
+              background:${isDone?'var(--tbbg)':isCurrent?'var(--abbg)':n.bg};
+              color:${isDone?'var(--tbt)':isCurrent?'var(--abt)':n.cl};
+              border-color:${isDone?'var(--tbbd)':isCurrent?'var(--abbd)':n.bd}">${isDone?'Done':isCurrent?'In progress':n.st}</div>
+          </div>
+          ${sep}`
+      }).join('')}
+    </div>`
+}
+function renderMyLots(){
+  document.getElementById('mylots').innerHTML=LOTS[role].map(l=>`
+    <div class="row" onclick="openOrder('${l.id}')">
+      <div class="lb">#${l.id}</div>
+      <div class="bw"><div class="bbar" style="width:${l.p}%;background:${bc(l.f,l.p)}"></div></div>
+      <div class="ls">${l.st}</div>
+      <div class="lf" style="background:${l.f==='issue'?'var(--rbbg)':'var(--tbbg)'};color:${l.f==='issue'?'var(--rbt)':'var(--tbt)'};border-color:${l.f==='issue'?'var(--rbbd)':'var(--tbbd)'}">${l.f==='issue'?'Issue':'OK'}</div>
+    </div>`).join('')
+}
+function renderAlerts(){
+  const open=ISSUES.filter(i=>!i.resolved)
+  document.getElementById('recentalerts').innerHTML=
+    (open.length===0?'<div style="font-size:13px;color:var(--t3);padding:8px 0">No open issues.</div>':
+    open.slice(0,2).map(i=>`
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:.5px solid var(--b1);cursor:pointer" onclick="setTab('issues',null)">
+        <div style="width:6px;height:6px;border-radius:50%;background:${i.dot};flex-shrink:0;margin-top:5px"></div>
+        <div><div style="font-size:12px;font-weight:500;color:#fff">${i.t}</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:1px">${i.m.split('·')[1]?.trim()||''}</div></div>
+      </div>`).join(''))+
+    '<div style="margin-top:8px"><button onclick="setTab(\'issues\',null)" style="font-size:11px;color:var(--abt);cursor:pointer;background:none;border:none;font-family:var(--fs)">View all issues</button></div>'
+}
+function renderRecentTx(){
+  document.getElementById('recenttx').innerHTML=TXS.slice(0,4).map(t=>`
+    <div class="txrow" onclick="${t.bid?`openLedger('${t.bid}','${t.h}')`:''}" style="${t.bid?'':'cursor:default'}">
+      <div class="txh">${t.h}</div>
+      <div class="txbdg" style="background:${t.tb};color:${t.tc};border-color:${t.tbd}">${t.ty}</div>
+      <div class="txt">${t.ti}</div>
+    </div>`).join('')
+}
+function renderOrders(){
+  const nn=document.getElementById('newordernotif')
+  let notifHTML=''
+  // Farmer: incoming order from retailer
+  if(role==='farmer'&&farmerIncomingOrder&&farmerIncomingOrder.status==='pending'){
+    notifHTML=`<div class="nocard" onclick="openFarmerOrder()">
+      <div class="ndot"></div>
+      <div><div class="notit">New order from ${farmerIncomingOrder.cafe} — ${farmerIncomingOrder.qty} kg</div>
+      <div class="nosub">${farmerIncomingOrder.variety} · Deadline: ${farmerIncomingOrder.deadline} · Click to view &amp; fulfil</div></div>
+    </div>`
+  }
+  // Other roles: incoming batch
+  else if(batch&&batch.currentStage===role&&!batch.accepted[role]){
+    const lbl={processor:'processing',roaster:'roasting',retailer:'final review'}[role]||''
+    notifHTML=`<div class="nocard" onclick="openIncoming()"><div class="ndot"></div><div><div class="notit">New batch awaiting ${lbl} — #${batch.id}</div><div class="nosub">From: ${batch.farm} · ${batch.qty} kg · ${batch.variety}</div></div></div>`
+  }
+  // Recently accepted, data not yet submitted
+  else if(batch&&batch.acceptedBy===role&&batch.accepted[role]&&!dataSubmittedBy(role)){
+    notifHTML=`<div class="accbanner"><div style="width:8px;height:8px;border-radius:50%;background:var(--tb);flex-shrink:0"></div><div><div style="font-size:13px;font-weight:500;color:var(--tbt)">Recently accepted — Batch #${batch.id}</div><div style="font-size:11px;color:var(--t3);margin-top:2px">Click the order below to open it and input your ${role} data.</div></div></div>`
+  }
+  // Retailer: place new order button
+  if(role==='retailer'){
+    notifHTML+=`<div style="margin-bottom:12px;display:flex;justify-content:flex-end">
+      <button class="bpri" onclick="openPlaceOrder()" style="font-size:12px;padding:7px 16px">+ Place new order</button>
+    </div>`
+  }
+  nn.innerHTML=notifHTML
+  document.getElementById('allorders').innerHTML=ORDERS.map(o=>`
+    <div class="row" style="gap:10px" onclick="openOrder('${o.id}')">
+      <div class="lb">#${o.id}</div>
+      <div style="flex:1.2;min-width:0"><div style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.or}</div><div style="font-size:11px;color:var(--t3)">${o.va} · ${o.wt}</div></div>
+      <div class="bw" style="flex:1"><div class="bbar" style="width:${o.p}%;background:${bc(o.f,o.p)}"></div></div>
+      <div class="ls" style="min-width:72px">${o.st}</div>
+      <div class="lf" style="background:${o.f==='issue'?'var(--rbbg)':'var(--tbbg)'};color:${o.f==='issue'?'var(--rbt)':'var(--tbt)'};border-color:${o.f==='issue'?'var(--rbbd)':'var(--tbbd)'}">${o.f==='issue'?'Issue':'OK'}</div>
+    </div>`).join('')
+}
+function renderIssues(){
+  const open=ISSUES.filter(i=>!i.resolved)
+  const done=ISSUES.filter(i=>i.resolved)
+  document.getElementById('issueslist').innerHTML=
+    open.length===0?'<div style="font-size:13px;color:var(--t3);padding:12px 0">No open issues.</div>':
+    open.map((iss,xi)=>{
+      const gi=ISSUES.indexOf(iss)
+      const who=iss.m.split('Raised by ')[1]?.split(' ·')[0]||'stakeholder'
+      return `<div class="iitem" style="background:${iss.bg};border-color:${iss.bd}">
+        <div class="idot" style="background:${iss.dot}"></div>
+        <div class="ibod">
+          <div class="itit">${iss.t}<span class="sbadge" style="background:${iss.sb};color:${iss.sc};border-color:${iss.sbd}">${iss.sev}</span></div>
+          <div class="imet">${iss.m}</div>
+          <div class="idesc">${iss.d}</div>
+          <div class="iact">
+            <button class="abt" onclick="contactStake(${gi})">Contact stakeholder</button>
+            <button class="abt" style="border-color:var(--tbbd);color:var(--tbt);background:var(--tbbg)" onclick="resolveIssue(${gi})">Resolve</button>
+          </div>
+        </div>
+      </div>`
+    }).join('')
+  document.getElementById('resolvedlist').innerHTML=
+    done.length===0?'':
+    `<div style="margin-top:20px">
+      <div style="font-size:11px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:4px;border-bottom:.5px solid var(--b1)">Resolved tickets (${done.length})</div>
+      ${done.map(iss=>`
+        <div style="display:flex;gap:10px;padding:8px 12px;border-radius:var(--rmd);border:.5px solid var(--tbbd);background:var(--tbbg);margin-bottom:6px;opacity:.75">
+          <div style="width:7px;height:7px;border-radius:50%;background:var(--tb);flex-shrink:0;margin-top:5px"></div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--tbt)">${iss.t}</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">${iss.m} · <span style="color:var(--tbt)">Resolved</span></div>
+          </div>
+        </div>`).join('')}
+    </div>`
+}
+function renderMsgs(){
+  document.getElementById('msgslist').innerHTML=MSGS.map(m=>`
+    <div class="mitem">
+      <div class="av" style="background:${m.bg};color:${m.cl}">${m.i}</div>
+      <div class="mr">
+        <div class="mtop"><span class="mn">${m.n}</span><span style="font-size:11px;color:var(--t3)">${m.r}</span><span class="mt">${m.t}</span></div>
+        <div class="mtxt">${m.tx}</div>
+        <div class="mpill" style="background:${m.pb};color:${m.pc};border-color:${m.pbd}">${m.p}</div>
+      </div>
+    </div>`).join('')
+}
+function renderLedger(){
+  document.getElementById('ledgerlist').innerHTML=TXS.map(t=>`
+    <div class="txrow" onclick="${t.bid?`openLedger('${t.bid}','${t.h}')`:''}" style="${t.bid?'':'cursor:default'}">
+      <div class="txb">${t.bl}</div>
+      <div class="txh">${t.h}</div>
+      <div class="txbdg" style="background:${t.tb};color:${t.tc};border-color:${t.tbd}">${t.ty}</div>
+      <div class="txt">${t.ti}</div>
+    </div>`).join('')
+  document.getElementById('contractevents').innerHTML=CEVENTS.map(e=>`
+    <div class="txrow" style="cursor:default">
+      <div style="font-size:12px;font-family:var(--fm);color:var(--t1);flex:1.2">${e.ev}</div>
+      <div style="font-size:11px;color:var(--t2);flex:.8">#${e.lot}</div>
+      <div class="txbdg" style="background:${e.tb};color:${e.tc};border-color:${e.tbd}">${e.tr}</div>
+      <div class="txt">${e.ti}</div>
+    </div>`).join('')
+}
+function renderBatch(){
+  document.getElementById('bfarm').style.display=role==='farmer'?'block':'none'
+  document.getElementById('bproc').style.display=role==='processor'?'block':'none'
+  document.getElementById('broast').style.display=role==='roaster'?'block':'none'
+  document.getElementById('bretail').style.display=role==='retailer'?'block':'none'
+  document.getElementById('batchtabbtn').textContent={farmer:'Create batch',processor:'Input processing info',roaster:'Input roasting info',retailer:'Add final review'}[role]
+
+  // Farmer: show incoming retailer order card above the form
+  if(role==='farmer'){
+    const wrap=document.getElementById('bfarm')
+    let existingNotif=document.getElementById('farmer-order-notif')
+    if(!existingNotif){
+      existingNotif=document.createElement('div')
+      existingNotif.id='farmer-order-notif'
+      wrap.insertBefore(existingNotif,wrap.firstChild)
+    }
+    if(farmerIncomingOrder&&farmerIncomingOrder.status==='pending'){
+      existingNotif.innerHTML=`<div class="nocard" style="margin-bottom:12px" onclick="openFarmerOrder()">
+        <div class="ndot"></div>
+        <div><div class="notit">New order from ${farmerIncomingOrder.cafe} — ${farmerIncomingOrder.qty} kg ${farmerIncomingOrder.variety}</div>
+        <div class="nosub">Required by: ${farmerIncomingOrder.deadline} · Click to view and accept</div></div>
+      </div>`
+    } else if(farmerIncomingOrder&&farmerIncomingOrder.status==='accepted'){
+      existingNotif.innerHTML=`<div style="background:var(--tbbg);border:.5px solid var(--tbbd);border-radius:var(--rlg);padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--tb);flex-shrink:0"></div>
+        <div><div style="font-size:13px;font-weight:500;color:var(--tbt)">Fulfilling order #${farmerIncomingOrder.id} from ${farmerIncomingOrder.cafe}</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px">Fill in the form below — quantity and variety have been pre-filled from the order.</div></div>
+      </div>`
+    } else {
+      existingNotif.innerHTML=''
+    }
+  }
+
+  if(role==='processor'){
+    const ready=batch&&batch.currentStage==='processor'&&batch.accepted.processor
+    document.getElementById('procmsg').style.display=ready?'none':'block'
+    const fw=document.getElementById('procformwrap')
+    if(ready&&!batch.processingData){fw.style.display='block';fw.innerHTML=procFormHTML();document.getElementById('procref').textContent='Batch #'+batch.id+' — Step 2 of 4'}
+    else{fw.style.display='none'}
+  }
+  if(role==='roaster'){
+    const ready=batch&&batch.currentStage==='roaster'&&batch.accepted.roaster
+    document.getElementById('roastmsg').style.display=ready?'none':'block'
+    const fw=document.getElementById('roastformwrap')
+    if(ready&&!batch.roastingData){fw.style.display='block';fw.innerHTML=roastFormHTML();document.getElementById('roastref').textContent='Batch #'+batch.id+' — Step 3 of 4'}
+    else{fw.style.display='none'}
+  }
+  if(role==='retailer'){
+    const ready=batch&&batch.currentStage==='retailer'&&batch.accepted.retailer
+    document.getElementById('retailmsg').style.display=ready?'none':'block'
+    const fw=document.getElementById('retailformwrap')
+    if(ready&&!batch.retailData){fw.style.display='block';fw.innerHTML=retailFormHTML();document.getElementById('retailref').textContent='Batch #'+batch.id+' — Step 4 of 4'}
+    else{fw.style.display='none'}
+  }
+}
+function renderAll(){
+  renderMetrics();renderChain();renderMyLots();renderAlerts();renderRecentTx()
+  renderOrders();renderIssues();renderMsgs();renderLedger();renderBatch()
+  updateNotifs()
+  document.getElementById('congrats').classList.toggle('on',!!(batch&&batch.complete))
+}
+
+// ═══ FORM HTML ═══
+function procFormHTML(){return `<form onsubmit="submitProc(event,false)"><div class="fg">
+  <div class="ff"><label class="fl">Moisture level (%) <span class="req">*</span></label><input id="pf-moist" type="number" step=".1" min="0" max="100" placeholder="e.g. 11.5" required></div>
+  <div class="ff"><label class="fl">Bean status <span class="req">*</span></label><select id="pf-stat" required><option value="">Select status</option><option>Green (unroasted)</option><option>Pulped</option><option>Fermented</option><option>Washed</option><option>Sun-dried</option><option>Hulled</option><option>Sorted &amp; graded</option></select></div>
+  <div class="ff"><label class="fl">Processing method <span class="req">*</span></label><select id="pf-meth" required><option value="">Select</option><option>Washed / wet process</option><option>Natural / dry process</option><option>Honey process</option><option>Semi-washed</option></select></div>
+  <div class="ff"><label class="fl">Processing facility <span class="req">*</span></label><input id="pf-fac" placeholder="e.g. Pollibetta Curing Works" required></div>
+  <div class="ff"><label class="fl">Date processed <span class="req">*</span></label><input id="pf-date" type="date" required></div>
+  <div class="ff"><label class="fl">Output weight (kg) <span class="req">*</span></label><input id="pf-wt" type="number" min="1" placeholder="e.g. 370" required></div>
+  <div class="ff ff2"><label class="fl">Notes <span style="color:var(--t3);font-weight:400">(optional)</span></label><textarea id="pf-notes" rows="2" placeholder="Any observations..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Submit &amp; send to roaster</button></div></form>`}
+
+function roastFormHTML(){return `<form onsubmit="submitRoast(event,false)"><div class="fg">
+  <div class="ff"><label class="fl">Roast style <span class="req">*</span></label><select id="rf-style" required><option value="">Select style</option><option>Light roast</option><option>Medium roast</option><option>Medium-dark roast</option><option>Dark roast</option><option>Espresso roast</option></select></div>
+  <div class="ff"><label class="fl">Temperature (°C) <span class="req">*</span></label><input id="rf-temp" type="number" min="150" max="280" placeholder="e.g. 210" required></div>
+  <div class="ff"><label class="fl">Duration (min) <span class="req">*</span></label><input id="rf-dur" type="number" min="1" placeholder="e.g. 14" required></div>
+  <div class="ff"><label class="fl">Post-roast moisture (%) <span class="req">*</span></label><input id="rf-moist" type="number" step=".1" placeholder="e.g. 3.2" required></div>
+  <div class="ff"><label class="fl">Bean status post-roast <span class="req">*</span></label><select id="rf-stat" required><option value="">Select</option><option>Roasted — excellent</option><option>Roasted — good</option><option>Roasted — acceptable</option><option>Minor defects</option></select></div>
+  <div class="ff"><label class="fl">Date roasted <span class="req">*</span></label><input id="rf-date" type="date" required></div>
+  <div class="ff"><label class="fl">Cupping score (0–100)</label><input id="rf-cup" type="number" min="0" max="100" step=".1" placeholder="e.g. 86.5"></div>
+  <div class="ff"><label class="fl">Output weight (kg) <span class="req">*</span></label><input id="rf-wt" type="number" min="1" placeholder="e.g. 340" required></div>
+  <div class="ff ff2"><label class="fl">Notes <span style="color:var(--t3);font-weight:400">(optional)</span></label><textarea id="rf-notes" rows="2" placeholder="Flavour profile, tasting notes..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Submit &amp; send to retailer</button></div></form>`}
+
+function retailFormHTML(){return `<form onsubmit="submitRetail(event,false)"><div class="fg">
+  <div class="ff"><label class="fl">Shelf condition <span class="req">*</span></label><select id="retf-cond" required><option value="">Select</option><option>Excellent</option><option>Good</option><option>Acceptable</option><option>Poor — needs review</option></select></div>
+  <div class="ff"><label class="fl">Packaging integrity <span class="req">*</span></label><select id="retf-pack" required><option value="">Select</option><option>Intact</option><option>Minor damage</option><option>Damaged — flagging</option></select></div>
+  <div class="ff"><label class="fl">Date received <span class="req">*</span></label><input id="retf-date" type="date" required></div>
+  <div class="ff"><label class="fl">Quantity received (kg) <span class="req">*</span></label><input id="retf-qty" type="number" min="1" placeholder="e.g. 320" required></div>
+  <div class="ff ff2"><label class="fl">Final review notes <span style="color:var(--t3);font-weight:400">(optional)</span></label><textarea id="retf-notes" rows="2" placeholder="Customer feedback, observations..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Complete batch</button></div></form>`}
+
+function dataSubmittedBy(r){
+  if(!batch)return true
+  if(r==='processor')return!!batch.processingData
+  if(r==='roaster')return!!batch.roastingData
+  if(r==='retailer')return!!batch.retailData
+  return true
+}
+
+// ═══ RETAILER ORDER FLOW ═══
+function openPlaceOrder(){
+  document.getElementById('mod-place-order').style.display='flex'
+}
+function submitRetailerOrder(e){
+  e.preventDefault()
+  const newOrder={
+    id:'RO-'+String(RETAILER_ORDERS.length+1).padStart(3,'0'),
+    cafe:document.getElementById('po-cafe').value,
+    qty:document.getElementById('po-qty').value,
+    variety:document.getElementById('po-var').value,
+    type:document.getElementById('po-type').value,
+    deadline:document.getElementById('po-deadline').value,
+    notes:document.getElementById('po-notes').value,
+    status:'pending',time:'just now'
+  }
+  RETAILER_ORDERS.unshift(newOrder)
+  farmerIncomingOrder=newOrder
+  addTx('Order placed',null,'var(--abbg)','var(--abt)','var(--abbd)')
+  MSGS.unshift({i:'RT',bg:'#EAF3DE',cl:'#3B6D11',n:newOrder.cafe,r:'Retailer',t:'just now',tx:'New order placed for '+newOrder.qty+' kg '+newOrder.variety+'. Order #'+newOrder.id+' sent to farmers.',p:'Order placed',pb:'var(--abbg)',pc:'var(--abt)',pbd:'var(--abbd)'})
+  closeModal('mod-place-order')
+  document.getElementById('mod-place-order').querySelector('form').reset()
+  renderAll()
+  // Show confirmation
+  document.getElementById('createdSub').textContent='Order #'+newOrder.id+' sent to farmers!'
+  document.getElementById('createdDetails').innerHTML=`<div class="drow"><span class="dk">Order ID</span><span class="dv">#${newOrder.id}</span></div><div class="drow"><span class="dk">Quantity</span><span class="dv">${newOrder.qty} kg</span></div><div class="drow"><span class="dk">Variety</span><span class="dv">${newOrder.variety}</span></div><div class="drow"><span class="dk">Deadline</span><span class="dv">${newOrder.deadline}</span></div>`
+  document.getElementById('createdNext').textContent='The farmer will receive a notification and can accept and create a batch to fulfil this order.'
+  document.getElementById('mod-created').style.display='flex'
+}
+
+function openFarmerOrder(){
+  if(!farmerIncomingOrder)return
+  const o=farmerIncomingOrder
+  document.getElementById('foTitle').textContent='Incoming order — #'+o.id+' from '+o.cafe
+  document.getElementById('foSections').innerHTML=
+    msect('Order details',[['Order ID','#'+o.id],['From',o.cafe],['Quantity requested',o.qty+' kg'],['Variety',o.variety],['Type',o.type],['Required by',o.deadline]])
+    +(o.notes?msect('Retailer notes',[[' ',o.notes]]):'')
+  document.getElementById('foFlagArea').style.display='none'
+  document.getElementById('foFlagReason').value=''
+  document.getElementById('foBtns').style.display='flex'
+  document.getElementById('mod-farmer-order').style.display='flex'
+}
+
+function acceptFarmerOrder(){
+  if(!farmerIncomingOrder)return
+  farmerIncomingOrder.status='accepted'
+  addTx('Order accepted',null,'var(--tbbg)','var(--tbt)','var(--tbbd)')
+  MSGS.unshift({i:'FA',bg:'#FAEEDA',cl:'#854F0B',n:'Farmer',r:'Farmer',t:'just now',tx:'Order #'+farmerIncomingOrder.id+' accepted. Creating batch to fulfil '+farmerIncomingOrder.qty+' kg of '+farmerIncomingOrder.variety+'.',p:'Order accepted',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'})
+  closeModal('mod-farmer-order')
+  renderAll()
+  // Pre-fill batch form and switch to batch tab
+  setTab('batch',null)
+  setTimeout(()=>{
+    const o=farmerIncomingOrder
+    const farmEl=document.getElementById('ff-farm')
+    if(farmEl){
+      document.getElementById('ff-qty').value=o.qty
+      const varEl=document.getElementById('ff-var')
+      for(let opt of varEl.options){if(opt.value===o.variety){varEl.value=o.variety;break}}
+      const typeEl=document.getElementById('ff-type')
+      for(let opt of typeEl.options){if(opt.value===o.type){typeEl.value=o.type;break}}
+      document.getElementById('ff-notes').value='Fulfilling order #'+o.id+' from '+o.cafe+(o.notes?' — '+o.notes:'')
+    }
+  },100)
+}
+
+function declineFarmerOrder(){
+  const reason=document.getElementById('foFlagReason').value.trim()
+  if(!reason)return
+  farmerIncomingOrder.status='declined'
+  ISSUES.unshift({sev:'medium',bg:'var(--abbg)',bd:'var(--abbd)',dot:'var(--ab)',sb:'var(--abbg)',sc:'var(--abt)',sbd:'var(--abbd)',t:'Order #'+farmerIncomingOrder.id+' declined by farmer',m:'Raised by farmer · just now · Café: '+farmerIncomingOrder.cafe,d:reason,resolved:false,bid:null})
+  addTx('Order declined',null,'var(--rbbg)','var(--rbt)','var(--rbbd)')
+  closeModal('mod-farmer-order')
+  farmerIncomingOrder=null
+  renderAll()
+}
+
+// ═══ BATCH FLOW ═══
+function farmerSubmit(e){
+  e.preventDefault()
+  const id=gid()
+  batch={
+    id,farm:document.getElementById('ff-farm').value,district:document.getElementById('ff-dist').value,
+    qty:document.getElementById('ff-qty').value,coffeeType:document.getElementById('ff-type').value,
+    variety:document.getElementById('ff-var').value,name:document.getElementById('ff-name').value,
+    notes:document.getElementById('ff-notes').value,
+    orderId:farmerIncomingOrder?farmerIncomingOrder.id:null,
+    orderCafe:farmerIncomingOrder?farmerIncomingOrder.cafe:null,
+    currentStage:'processor',
+    accepted:{farmer:true,processor:false,roaster:false,retailer:false},
+    acceptedBy:null,flags:[],
+    processingData:null,roastingData:null,retailData:null,complete:false
+  }
+  if(farmerIncomingOrder)farmerIncomingOrder.status='fulfilled'
+  addTx('Batch created',id,'var(--abbg)','var(--abt)','var(--abbd)')
+  ORDERS.unshift({id,or:batch.district,va:batch.variety,wt:batch.qty+' kg',st:'Processing',p:25,f:'ok'})
+  document.getElementById('createdSub').textContent='Batch #'+id+' recorded on the blockchain.'+(batch.orderId?' Fulfilling order #'+batch.orderId+'.':'')
+  document.getElementById('createdDetails').innerHTML=['Batch ID:#'+id,'Farm:'+batch.farm,'District:'+batch.district,'Quantity:'+batch.qty+' kg','Type:'+batch.coffeeType,'Variety:'+batch.variety,'Name:'+batch.name].map(s=>{const[k,v]=s.split(':');return`<div class="drow"><span class="dk">${k}</span><span class="dv">${v}</span></div>`}).join('')+(batch.orderId?`<div class="drow"><span class="dk">Fulfils order</span><span class="dv">#${batch.orderId} · ${batch.orderCafe}</span></div>`:'')
+  document.getElementById('createdNext').textContent='Batch is now with the processor. They will receive a notification to inspect and accept.'
+  document.getElementById('mod-created').style.display='flex'
+  document.querySelector('#bfarm form').reset()
+  updateNotifs();renderLedger();renderOrders()
+}
+
+function openIncoming(){
+  if(!batch)return
+  const stageLabel={processor:'Processing',roaster:'Roasting',retailer:'Retail'}[role]||'Farm'
+  document.getElementById('incTitle').textContent='New batch for inspection — #'+batch.id
+  document.getElementById('incTrack').innerHTML=trackHTML(stageLabel)
+  let s=msect('Farm details',[['Batch ID','#'+batch.id],['Farm',batch.farm],['District',batch.district],['Quantity',batch.qty+' kg'],['Coffee type',batch.coffeeType],['Variety',batch.variety],['Batch name',batch.name]])
+  if(batch.processingData&&(role==='roaster'||role==='retailer'))s+=msect('Processing details',o2rows(batch.processingData))
+  if(batch.roastingData&&role==='retailer')s+=msect('Roasting details',o2rows(batch.roastingData))
+  document.getElementById('incSections').innerHTML=s
+  document.getElementById('flagarea').style.display='none'
+  document.getElementById('flagreason').value=''
+  document.getElementById('incBtns').style.display='flex'
+  document.getElementById('mod-incoming').style.display='flex'
+}
+
+function doAccept(){
+  if(!batch)return
+  batch.accepted[role]=true
+  batch.acceptedBy=role
+  addTx('Accepted',batch.id,'var(--tbbg)','var(--tbt)','var(--tbbd)')
+  MSGS.unshift({i:role.slice(0,2).toUpperCase(),bg:'#EAF3DE',cl:'#3B6D11',n:{processor:'Processing Unit',roaster:'Roaster',retailer:'Retailer'}[role],r:{processor:'Processor',roaster:'Roaster',retailer:'Retailer / Café'}[role],t:'just now',tx:'Batch #'+batch.id+' accepted. Ready to begin '+role+' stage.',p:'Accepted',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'})
+  closeModal('mod-incoming')
+  renderAll()
+}
+
+function doFlag(){
+  const reason=document.getElementById('flagreason').value.trim()
+  if(!reason)return
+  ISSUES.unshift({sev:'high',bg:'var(--rbbg)',bd:'var(--rbbd)',dot:'var(--rb)',sb:'var(--rbbg)',sc:'var(--rbt)',sbd:'var(--rbbd)',t:'Issue flagged on Batch #'+batch.id+' by '+role,m:'Raised by '+role+' · just now · Affects: all downstream',d:reason,resolved:false})
+  batch.flags.push({by:role,reason,time:'just now'})
+  addTx('Issue flag',batch.id,'var(--rbbg)','var(--rbt)','var(--rbbd)')
+  closeModal('mod-incoming')
+  renderAll()
+  setTab('issues',null)
+}
+
+function submitProc(e,fromModal){
+  e.preventDefault()
+  const p=fromModal?'mp-':'pf-'
+  batch.processingData={'Moisture level':document.getElementById(p+'moist').value+'%','Bean status':document.getElementById(p+'stat').value,'Processing method':document.getElementById(p+'meth').value,'Facility':document.getElementById(p+'fac').value,'Date processed':document.getElementById(p+'date').value,'Output weight':document.getElementById(p+'wt').value+' kg','Notes':document.getElementById(p+'notes').value||'—'}
+  batch.currentStage='roaster'
+  addTx('Processing data',batch.id,'var(--pbbg)','var(--pbt)','var(--pbbd)')
+  updateOrder(batch.id,'Roasting',50)
+  MSGS.unshift({i:'PR',bg:'#E1F5EE',cl:'#0F6E56',n:'Processing Unit',r:'Processor',t:'just now',tx:'Batch #'+batch.id+' processing complete. Now with roaster.',p:'Sent to roaster',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'})
+  if(fromModal)closeModal('mod-order')
+  renderAll()
+  document.getElementById('createdSub').textContent='Processing data submitted!'
+  document.getElementById('createdDetails').innerHTML=''
+  document.getElementById('createdNext').textContent='Batch is now with the roaster. They will receive a notification to inspect and accept.'
+  document.getElementById('mod-created').style.display='flex'
+}
+
+function submitRoast(e,fromModal){
+  e.preventDefault()
+  const p=fromModal?'mr-':'rf-'
+  batch.roastingData={'Roast style':document.getElementById(p+'style').value,'Temperature':document.getElementById(p+'temp').value+'°C','Duration':document.getElementById(p+'dur').value+' min','Post-roast moisture':document.getElementById(p+'moist').value+'%','Bean status':document.getElementById(p+'stat').value,'Date roasted':document.getElementById(p+'date').value,'Cupping score':document.getElementById(p+'cup').value||'—','Output weight':document.getElementById(p+'wt').value+' kg','Notes':document.getElementById(p+'notes').value||'—'}
+  batch.currentStage='retailer'
+  addTx('Roasting data',batch.id,'var(--cbbg)','var(--cbt)','var(--cbbd)')
+  updateOrder(batch.id,'Retail',75)
+  MSGS.unshift({i:'RO',bg:'#FAECE7',cl:'#712B13',n:'Roaster',r:'Roaster',t:'just now',tx:'Batch #'+batch.id+' roasting complete. Now with retailer.',p:'Sent to retailer',pb:'var(--abbg)',pc:'var(--abt)',pbd:'var(--abbd)'})
+  if(fromModal)closeModal('mod-order')
+  renderAll()
+  document.getElementById('createdSub').textContent='Roasting data submitted!'
+  document.getElementById('createdDetails').innerHTML=''
+  document.getElementById('createdNext').textContent='Batch is now with the retailer for final review.'
+  document.getElementById('mod-created').style.display='flex'
+}
+
+function submitRetail(e,fromModal){
+  e.preventDefault()
+  const p=fromModal?'mret-':'retf-'
+  batch.retailData={'Shelf condition':document.getElementById(p+'cond').value,'Packaging integrity':document.getElementById(p+'pack').value,'Date received':document.getElementById(p+'date').value,'Quantity received':document.getElementById(p+'qty').value+' kg','Notes':document.getElementById(p+'notes').value||'—'}
+  batch.complete=true;batch.currentStage='complete'
+  addTx('Batch complete',batch.id,'var(--tbbg)','var(--tbt)','var(--tbbd)')
+  updateOrder(batch.id,'Complete',100)
+  CEVENTS.unshift({ev:'BatchComplete',lot:batch.id,tr:'All stages passed',ti:'just now',tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)'})
+  MSGS.unshift({i:'RT',bg:'#EAF3DE',cl:'#3B6D11',n:'Retailer',r:'Retailer / Café',t:'just now',tx:'Batch #'+batch.id+' complete! All stages passed. Congratulations to all stakeholders.',p:'Batch complete',pb:'var(--tbbg)',pc:'var(--tbt)',pbd:'var(--tbbd)'})
+  if(fromModal)closeModal('mod-order')
+  renderAll()
+}
+
+// ═══ ORDER DETAIL ═══
+function openOrder(id){
+  viewBatchId=id
+  const ord=ORDERS.find(o=>o.id===id)
+  document.getElementById('ordTitle').textContent='Batch #'+id
+  document.getElementById('ordTrack').innerHTML=trackHTML(stageOf(ord?.st||'Farm'))
+  let s=''
+  if(batch&&batch.id===id){
+    s+=msect('Farm details',[['Batch ID','#'+batch.id],['Farm',batch.farm],['District',batch.district],['Quantity',batch.qty+' kg'],['Type',batch.coffeeType],['Variety',batch.variety]])
+    if(batch.processingData)s+=msect('Processing details',o2rows(batch.processingData))
+    if(batch.roastingData)s+=msect('Roasting details',o2rows(batch.roastingData))
+    if(batch.retailData)s+=msect('Retail review',o2rows(batch.retailData))
+    if(batch.flags.length)s+=msect('Flags raised',batch.flags.map(f=>[f.by,f.reason]))
+  } else {
+    if(ord)s+=msect('Order details',[['Batch ID','#'+id],['Origin',ord.or],['Variety',ord.va],['Weight',ord.wt],['Stage',ord.st]])
+    s+=`<div style="font-size:12px;color:var(--t3);margin-top:8px">Full chain data available for batches created in this session.</div>`
+  }
+  document.getElementById('ordSections').innerHTML=s
+  // Input form inside modal
+  const ois=document.getElementById('ordInputSection')
+  const oif=document.getElementById('ordInputForm')
+  const oit=document.getElementById('ordInputTitle')
+  ois.style.display='none'
+  if(batch&&batch.id===id&&batch.accepted[role]){
+    if(role==='processor'&&!batch.processingData){
+      oit.textContent='Input coffee processing information'
+      oif.innerHTML=modalProcFormHTML()
+      ois.style.display='block'
+    } else if(role==='roaster'&&!batch.roastingData&&batch.accepted.roaster){
+      oit.textContent='Input roasting information'
+      oif.innerHTML=modalRoastFormHTML()
+      ois.style.display='block'
+    } else if(role==='retailer'&&!batch.retailData&&batch.accepted.retailer){
+      oit.textContent='Add final review'
+      oif.innerHTML=modalRetailFormHTML()
+      ois.style.display='block'
+    }
+  }
+  document.getElementById('mod-order').style.display='flex'
+}
+
+function modalProcFormHTML(){return `<form onsubmit="submitProc(event,true)"><div class="fg">
+  <div class="ff"><label class="fl">Moisture level (%) <span class="req">*</span></label><input id="mp-moist" type="number" step=".1" min="0" max="100" placeholder="e.g. 11.5" required></div>
+  <div class="ff"><label class="fl">Bean status <span class="req">*</span></label><select id="mp-stat" required><option value="">Select</option><option>Green (unroasted)</option><option>Pulped</option><option>Fermented</option><option>Washed</option><option>Sun-dried</option><option>Hulled</option><option>Sorted &amp; graded</option></select></div>
+  <div class="ff"><label class="fl">Processing method <span class="req">*</span></label><select id="mp-meth" required><option value="">Select</option><option>Washed / wet process</option><option>Natural / dry process</option><option>Honey process</option><option>Semi-washed</option></select></div>
+  <div class="ff"><label class="fl">Facility <span class="req">*</span></label><input id="mp-fac" placeholder="e.g. Pollibetta Curing Works" required></div>
+  <div class="ff"><label class="fl">Date processed <span class="req">*</span></label><input id="mp-date" type="date" required></div>
+  <div class="ff"><label class="fl">Output weight (kg) <span class="req">*</span></label><input id="mp-wt" type="number" min="1" placeholder="e.g. 370" required></div>
+  <div class="ff ff2"><label class="fl">Notes</label><textarea id="mp-notes" rows="2" placeholder="Any observations..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Submit &amp; send to roaster</button></div></form>`}
+
+function modalRoastFormHTML(){return `<form onsubmit="submitRoast(event,true)"><div class="fg">
+  <div class="ff"><label class="fl">Roast style <span class="req">*</span></label><select id="mr-style" required><option value="">Select</option><option>Light roast</option><option>Medium roast</option><option>Medium-dark roast</option><option>Dark roast</option><option>Espresso roast</option></select></div>
+  <div class="ff"><label class="fl">Temperature (°C) <span class="req">*</span></label><input id="mr-temp" type="number" min="150" max="280" placeholder="e.g. 210" required></div>
+  <div class="ff"><label class="fl">Duration (min) <span class="req">*</span></label><input id="mr-dur" type="number" min="1" placeholder="e.g. 14" required></div>
+  <div class="ff"><label class="fl">Post-roast moisture (%) <span class="req">*</span></label><input id="mr-moist" type="number" step=".1" placeholder="e.g. 3.2" required></div>
+  <div class="ff"><label class="fl">Bean status <span class="req">*</span></label><select id="mr-stat" required><option value="">Select</option><option>Roasted — excellent</option><option>Roasted — good</option><option>Roasted — acceptable</option><option>Minor defects</option></select></div>
+  <div class="ff"><label class="fl">Date roasted <span class="req">*</span></label><input id="mr-date" type="date" required></div>
+  <div class="ff"><label class="fl">Cupping score</label><input id="mr-cup" type="number" min="0" max="100" step=".1" placeholder="e.g. 86.5"></div>
+  <div class="ff"><label class="fl">Output weight (kg) <span class="req">*</span></label><input id="mr-wt" type="number" min="1" placeholder="e.g. 340" required></div>
+  <div class="ff ff2"><label class="fl">Notes</label><textarea id="mr-notes" rows="2" placeholder="Flavour profile, tasting notes..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Submit &amp; send to retailer</button></div></form>`}
+
+function modalRetailFormHTML(){return `<form onsubmit="submitRetail(event,true)"><div class="fg">
+  <div class="ff"><label class="fl">Shelf condition <span class="req">*</span></label><select id="mret-cond" required><option value="">Select</option><option>Excellent</option><option>Good</option><option>Acceptable</option><option>Poor — needs review</option></select></div>
+  <div class="ff"><label class="fl">Packaging integrity <span class="req">*</span></label><select id="mret-pack" required><option value="">Select</option><option>Intact</option><option>Minor damage</option><option>Damaged — flagging</option></select></div>
+  <div class="ff"><label class="fl">Date received <span class="req">*</span></label><input id="mret-date" type="date" required></div>
+  <div class="ff"><label class="fl">Quantity received (kg) <span class="req">*</span></label><input id="mret-qty" type="number" min="1" placeholder="e.g. 320" required></div>
+  <div class="ff ff2"><label class="fl">Notes</label><textarea id="mret-notes" rows="2" placeholder="Customer feedback..."></textarea></div>
+</div><div class="sbr"><button type="submit" class="bpri">Complete batch</button></div></form>`}
+
+// ═══ ISSUE ACTIONS ═══
+function resolveIssue(i){
+  ISSUES[i].resolved=true
+  addTx('Resolved',ISSUES[i].bid||null,'var(--tbbg)','var(--tbt)','var(--tbbd)')
+  renderIssues();renderLedger();renderAlerts();updateNotifs()
+}
+function contactStake(i){
+  const who=ISSUES[i].m.split('Raised by ')[1]?.split(' ·')[0]||'stakeholder'
+  setTab('messages',null)
+  const inp=document.getElementById('composeinput')
+  inp.value='Re: '+ISSUES[i].t+' — Hi '+who+', '
+  inp.focus()
+}
+
+// ═══ LEDGER DETAIL ═══
+function goLedger(){
+  closeModal('mod-order')
+  setTab('ledger',null)
+  setTimeout(()=>{const tx=TXS.find(t=>t.bid===viewBatchId);openLedger(viewBatchId,tx?.h||'')},120)
+}
+function openLedger(bid,hash){
+  document.getElementById('ldgTitle').textContent='Ledger record — Batch #'+bid
+  let s=''
+  if(batch&&batch.id===bid){
+    s+=msect('Transaction',[['Hash',hash||'—'],['Batch ID','#'+bid],['Status',batch.complete?'Complete':'In progress']])
+    s+=msect('Farm details',[['Farm',batch.farm],['District',batch.district],['Quantity',batch.qty+' kg'],['Type',batch.coffeeType],['Variety',batch.variety],['Name',batch.name]])
+    if(batch.processingData)s+=msect('Processing details',o2rows(batch.processingData))
+    if(batch.roastingData)s+=msect('Roasting details',o2rows(batch.roastingData))
+    if(batch.retailData)s+=msect('Retail review',o2rows(batch.retailData))
+    if(batch.flags.length)s+=msect('Flags raised',batch.flags.map(f=>[f.by,f.reason]))
+    s+=msect('All transactions on this batch',TXS.filter(t=>t.bid===bid).map(t=>[t.ty,'Block #'+t.bl+' · '+t.h]))
+  } else {
+    const ord=ORDERS.find(o=>o.id===bid)
+    s+=msect('Transaction',[['Hash',hash||'—'],['Batch ID','#'+bid]])
+    if(ord)s+=msect('Order info',[['Origin',ord.or],['Variety',ord.va],['Weight',ord.wt],['Stage',ord.st]])
+  }
+  document.getElementById('ldgSections').innerHTML=s
+  document.getElementById('mod-ledger').style.display='flex'
+}
+
+// ═══ SEARCH ═══
+function doSearch(q){
+  const box=document.getElementById('sr')
+  q=q.trim().toLowerCase()
+  if(!q){box.style.display='none';return}
+  const res=[]
+  ORDERS.forEach(o=>{if(o.id.toLowerCase().includes(q)||o.or.toLowerCase().includes(q)||o.va.toLowerCase().includes(q)||o.st.toLowerCase().includes(q))res.push({tag:'Order',tb:'var(--tbbg)',tc:'var(--tbt)',tbd:'var(--tbbd)',m:'#'+o.id,s:o.or+' · '+o.va+' · '+o.st,cb:`openOrder('${o.id}')`})})
+  ISSUES.filter(i=>!i.resolved).forEach(i=>{if(i.t.toLowerCase().includes(q)||i.d.toLowerCase().includes(q))res.push({tag:'Issue',tb:'var(--rbbg)',tc:'var(--rbt)',tbd:'var(--rbbd)',m:i.t.slice(0,50),s:i.m,cb:''})})
+  MSGS.forEach(m=>{if(m.n.toLowerCase().includes(q)||m.tx.toLowerCase().includes(q))res.push({tag:'Msg',tb:'var(--abbg)',tc:'var(--abt)',tbd:'var(--abbd)',m:m.n,s:m.tx.slice(0,55)+'…',cb:''})})
+  box.innerHTML=res.length===0?'<div style="font-size:13px;color:var(--t3);padding:10px;text-align:center">No results found</div>':res.slice(0,7).map(r=>`<div class="sri" onclick="setTab('${r.cb?'orders':'issues'}',null);${r.cb?r.cb+';':''}closeSearch()"><div class="srt" style="background:${r.tb};color:${r.tc};border-color:${r.tbd}">${r.tag}</div><div style="flex:1;min-width:0"><div class="srm">${r.m}</div><div class="srs">${r.s}</div></div></div>`).join('')
+  box.style.display='block'
+}
+function closeSearch(){document.getElementById('sr').style.display='none';document.getElementById('global-search')||null}
+
+// ═══ MESSAGING ═══
+function sendMsg(){
+  const inp=document.getElementById('composeinput'),v=inp.value.trim()
+  if(!v)return
+  const cfg={farmer:{bg:'#FAEEDA',cl:'#854F0B',n:'Farmer / Grower',r:'Farmer'},processor:{bg:'#E1F5EE',cl:'#0F6E56',n:'Processor',r:'Processor'},roaster:{bg:'#FAECE7',cl:'#712B13',n:'Roaster',r:'Roaster'},retailer:{bg:'#EAF3DE',cl:'#3B6D11',n:'Retailer / Café',r:'Retailer'}}
+  const c=cfg[role]
+  MSGS.unshift({i:c.n.slice(0,2).toUpperCase(),bg:c.bg,cl:c.cl,n:c.n,r:c.r,t:'just now',tx:v,p:'Broadcast',pb:'var(--bg3)',pc:'var(--t1)',pbd:'var(--b2)'})
+  renderMsgs();inp.value=''
+}
+
+// ═══ NAVIGATION ═══
+function setRole(r,btn){
+  role=r
+  document.querySelectorAll('.rb').forEach(b=>b.classList.remove('active'))
+  if(btn)btn.classList.add('active')
+  else{const m={farmer:0,processor:1,roaster:2,retailer:3};document.querySelectorAll('.rb')[m[r]]?.classList.add('active')}
+  renderAll()
+  document.getElementById('congrats').classList.toggle('on',!!(batch&&batch.complete))
+}
+function setTab(t,btn){
+  document.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'))
+  const el=document.getElementById('tab-'+t)
+  if(el)el.classList.add('on')
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'))
+  if(btn)btn.classList.add('active')
+  else{const tabs=['overview','orders','issues','messages','ledger','batch'];const i=tabs.indexOf(t);document.querySelectorAll('.nb')[i]?.classList.add('active')}
+  if(t==='orders')renderOrders()
+  if(t==='batch')renderBatch()
+}
+
+// ═══ INIT ═══
+renderAll()
+</script>
+</body>
+</html>
